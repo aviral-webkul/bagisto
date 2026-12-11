@@ -3,3 +3,5 @@
 /playwright-report
 /package-lock.json
 /test-results
+/allure-results
+/allure-report

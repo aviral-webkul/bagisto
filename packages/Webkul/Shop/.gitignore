@@ -2,3 +2,5 @@
 /npm-debug.log
 /package-lock.json
 /resources/lang/vendor/shop/*
+/allure-report
+/allure-results

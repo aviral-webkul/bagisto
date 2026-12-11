@@ -264,6 +264,14 @@ jobs:
           npm run test:e2e -- --shard=${{ matrix.shard-index }}/${{ matrix.shard-total }}
         working-directory: packages/Webkul/${{ matrix.project }}
 
+      - name: Upload Allure Report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.project }}-allure-${{ matrix.db }}-shard-${{ matrix.shard-index }}-attempt-${{ github.run_attempt }}
+          path: packages/Webkul/${{ matrix.project }}/allure-report/
+          retention-days: 1
+
       - name: Collect Server Logs
         if: failure()
         run: |
